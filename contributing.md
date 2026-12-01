@@ -4,14 +4,14 @@ Contributing
 ## Issue Tracking
 
 New feature requests, changes, enhancements, non-methodology features, and bug reports can be filed as new issues in the
-[GitHub.com issue tracker](https://github.com/IEA-Task-43/digital_wra_data_standard/issues) at any time. Please be sure to fully describe the
+[GitHub.com issue tracker](https://github.com/iea-wind-digitalisation/wra-data-model/issues) at any time. Please be sure to fully describe the
 issue.
 
 <!---For other issues, please email the Task 43 distribution list at `xx`.--->
 
 ## Repository
 
-The digital WRA digital_wra_data_standard repository is hosted on GitHub, and located here: https://github.com/IEA-Task-43/digital_wra_data_standard
+The WRA Data Model repository is hosted on GitHub, and located here: https://github.com/iea-wind-digitalisation/wra-data-model
 
 This repository is organized using a modified git-flow system. Branches are organized as follows:
 
@@ -19,7 +19,7 @@ This repository is organized using a modified git-flow system. Branches are orga
 - dev: Development branch which contains the newest features. Tests must pass, but code may be unstable.
 - feature/xxx: Branch from dev, should reference a GitHub issue number.
 
-To work on a feature, please fork or clone digital_wra_data_standard locally. If your 
+To work on a feature, please fork or clone wra-data-model locally. If your 
 git status is unclean after you clone  (e.g., lots of untracked files and changes), chances are you are dealing with a 
 Unicode normalization issue (specifically, the Unicode decomposition of filenames under macOS). This can be an issue on 
 project with contributors using a mix of MacOS, Linux, and Windows. To resolve it, delete your clone. Then issue 
@@ -32,21 +32,21 @@ working, on preceded by '#' e.g. `git commit -m "iss #170 add length of diagonal
 commit message to the specific Issue.
 
 Typical files that are modified when working on an Issue are:
-- The [data model](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/schema/iea43_wra_data_model.schema.json) itself
-- The [demo file](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/demo_data/iea43_wra_data_model.json) implementation
-- The [create SQL](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/tools/iea43_wra_data_model_postgresql.sql) statements
+- The [data model](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/schema/iea43_wra_data_model.schema.json) itself
+- The [demo file](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/demo_data/iea43_wra_data_model.json) implementation
+- The [create SQL](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/tools/iea43_wra_data_model_postgresql.sql) statements
 - The [Pydantic data model](tools/pydantic_model), which is generated from the JSON Schema and must be regenerated rather than edited by hand
-- The [CHANGELOG.md](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/CHANGELOG.md)
+- The [CHANGELOG.md](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/CHANGELOG.md)
 
 Be sure to periodically synchronize the upstream `dev` branch into your feature branch to avoid conflicts in the pull request. 
 GitHub will prompt you to create a pull request back to the original project after the first push from your feature branch to 
 your fork. You can continue to iterate on your feature branch until you are ready to submit your pull request.
 
-When the feature branch is ready, make a pull request into the `dev` branch of IEA-Task-43/digital_wra_data_standard through 
+When the feature branch is ready, make a pull request into the `dev` branch of iea-wind-digitalisation/wra-data-model through 
 the GitHub.com UI. Do not create a pull request into the `master` branch. You will need to accept the Contributor License 
 Agreement(CLA) for pull requests greater than 20 lines in length. [CLA Language](https://gist.github.com/Dynorat/231c6d3bc1e75b4e44bcb8b241686e93)
 
-[![CLA assistant](https://cla-assistant.io/readme/badge/IEA-Task-43/digital_wra_data_standard)](https://cla-assistant.io/IEA-Task-43/digital_wra_data_standard)
+[![CLA assistant](https://cla-assistant.io/readme/badge/iea-wind-digitalisation/wra-data-model)](https://cla-assistant.io/iea-wind-digitalisation/wra-data-model)
 
 
 ## Pull Request
@@ -66,18 +66,18 @@ Write a complete description of these changes in the pull request body.
 For any changes to the JSON schema, the contributor should
 
 * Make sure that the changes result in a valid JSON schema
-* Adjust the [demo file](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/demo_data/iea43_wra_data_model.json) to reflect any changes to the Schema. 
+* Adjust the [demo file](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/demo_data/iea43_wra_data_model.json) to reflect any changes to the Schema. 
 Tools like [jsonschemavalidator](https://www.jsonschemavalidator.net/) can help with these tasks where the Schema can be pasted 
 on the left and the demo file on the right. If it is valid the green tick with "No errors found. JSON validates against the schema" will be shown.
-* Ensure that the PostgreSQL create table SQL statements contained in [iea43_wra_data_model_postgresql.sql](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/tools/iea43_wra_data_model_postgresql.sql)
-are compatible with the adjusted Schema. If relevant, update the demo data SQL statements too [iea43_wra_data_model_demo_data.sql](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/demo_data/iea43_wra_data_model_demo_data.sql).
+* Ensure that the PostgreSQL create table SQL statements contained in [iea43_wra_data_model_postgresql.sql](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/tools/iea43_wra_data_model_postgresql.sql)
+are compatible with the adjusted Schema. If relevant, update the demo data SQL statements too [iea43_wra_data_model_demo_data.sql](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/demo_data/iea43_wra_data_model_demo_data.sql).
 * Regenerate the Pydantic data model by running `poetry run poe generate` from the `tools/pydantic_model` directory, and commit the result. The model is generated from the JSON Schema and is never edited by hand. The 'Python Model Build, Lint, and Test' pipeline does not produce the committed model; it regenerates a copy of its own purely to compare, and fails if the two differ. A schema change that has not been carried into the model will therefore not pass review.
 
 **Documentation:** TBD
 <!---Include any relevant changes to inline documentation, as well as any changes to the RST files located in /sphinx.--->
 
-**Changelog:** For pull requests that encapsulate a user-facing feature, or is significant to users of digital_wra_data_standard 
-for some other reason, please add a line to [CHANGELOG.md](https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/CHANGELOG.md) 
+**Changelog:** For pull requests that encapsulate a user-facing feature, or is significant to users of the WRA Data Model 
+for some other reason, please add a line to [CHANGELOG.md](https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/CHANGELOG.md) 
 in the [Unreleased] section, including linking to the Issue.
 
 
@@ -90,7 +90,7 @@ create new tickets in this repository towards implementing the change.-->
 <!--- ## Testing
 TBD but may define guidelines for validating the schema
 All code should be paired with a corresponding unit or integration test.
-digital_wra_data_standard uses pytest and the built in unittest framework.
+wra-data-model uses pytest and the built in unittest framework.
 For instructions on running tests, please see the [Readme](testing link).-->
 
 ## Maintaining the Pydantic Data Model
