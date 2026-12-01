@@ -566,7 +566,7 @@ class MastSectionGeometryItem(BaseModel):
         int | None, Field(examples=[6], title="Number of Repetitive Patterns on Face")
     ] = None
     """
-    The number of repetitive patterns on tower face as in the image. Note that for this case the pattern in red repeats itself 6 times. https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/images/number_of_repetitive_patterns_on_face.png.
+    The number of repetitive patterns on tower face as in the image. Note that for this case the pattern in red repeats itself 6 times. https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/images/number_of_repetitive_patterns_on_face.png.
     """
     lattice_bracing_member_height_mm: Annotated[
         float | None, Field(examples=[900], title="Lattice Bracing Member Height [mm]")
