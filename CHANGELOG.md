@@ -49,7 +49,8 @@ Additional labels for pre-release and build metadata are available as extensions
 1. In `model_config`
    1. remove the enum constraint from `reanalysis`, allowing any string or null. The existing enum values are retained as suggested values. `Other` has been removed as free-text input now serves this purpose. (Issue [#318](https://github.com/IEA-Task-43/digital_wra_data_standard/issues/318))
 1. Add a [Pydantic data model](tools/pydantic_model), a Python implementation of the _WRA Data Model_ generated from the JSON Schema, for validating and parsing data files in Python. Note: this has no impact on the JSON Schema. (PR [#281](https://github.com/IEA-Task-43/digital_wra_data_standard/pull/281))
-1. Update the repository URLs and naming in the README, the contributing guide and the sub-directory READMEs, following the rename of the organisation to `iea-wind-digitalisation` and the repository to `wra-data-model`. GitHub redirects the old `github.com` paths but not the GitHub Pages address, so the documentation and Form App links were dead. Note: this has no impact on the JSON Schema. (Issue [#328](https://github.com/iea-wind-digitalisation/wra-data-model/issues/328))
+1. Update the repository URLs and naming following the rename of the organisation to `iea-wind-digitalisation` and the repository to `wra-data-model`. Note: this has no impact on the JSON Schema. (Issue [#328](https://github.com/iea-wind-digitalisation/wra-data-model/issues/328))
+1. Fix the Form App, which rendered blank after the rename because the build encoded the old GitHub Pages path. Note: this has no impact on the JSON Schema. (Issue [#328](https://github.com/iea-wind-digitalisation/wra-data-model/issues/328))
 
 
 ## [1.4.0-2025.06]
