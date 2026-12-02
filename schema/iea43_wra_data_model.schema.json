@@ -1232,6 +1232,7 @@
                   "description": "The name of the reanalysis dataset that is the source or the result of this model. In WRA Data Model versions 1.4.0 and before this was an enum; it now accepts a free-text string for forward compatibility with newer datasets. It is strongly advised to use a value from the enum list, matching the dataset producer's official name, spelling and casing.",
                   "anyOf": [
                     {
+                      "type": "string",
                       "enum": [
                         "BARRA",
                         "CERRA",
