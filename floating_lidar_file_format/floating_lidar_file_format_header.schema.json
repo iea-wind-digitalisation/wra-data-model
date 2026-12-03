@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$version": "1.0.0-2025.06",
-  "$id": "https://raw.githubusercontent.com/IEA-Task-43/digital_wra_data_standard/master/floating_lidar_file_format/floating_lidar_file_format_header_schema.json",
+  "$id": "https://raw.githubusercontent.com/iea-wind-digitalisation/wra-data-model/master/floating_lidar_file_format/floating_lidar_file_format_header.schema.json",
   "definitions": {
     "notes": {
       "type": [

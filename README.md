@@ -1,7 +1,7 @@
 
 <img src="/images/Task 43_Bkg-3.png">
 
-[![Mentioned in Awesome Wind](https://awesome.re/mentioned-badge.svg)](https://github.com/IEA-Task-43/awesome-wind)
+[![Mentioned in Awesome Wind](https://awesome.re/mentioned-badge.svg)](https://github.com/iea-wind-digitalisation/awesome-wind)
 
 # Digital WRA Data Standards
 
@@ -37,7 +37,7 @@ is programmed (i.e. what slope and offset values are programmed into the logger)
 may have changed over time.
 
 To learn more about the _WRA Data Model_, please read Amit Bohara's 
-[introduction](https://github.com/IEA-Task-43/digital_wra_data_standard/wiki/Task-43-WRA-Data-Model---An-introduction)
+[introduction](https://github.com/iea-wind-digitalisation/wra-data-model/wiki/Task-43-WRA-Data-Model---An-introduction)
 in the Wiki section of this GitHub repository.
 
 JSON ([JavaScript Object Notation](https://www.json.org/)) is used to implement the _WRA Data Model_ and 
@@ -55,22 +55,22 @@ The following tools are part of this undertaking:
 - [WRA Data Model](./schema/iea43_wra_data_model.schema.json): This JSON Schema file is the _WRA Data Model_. It describes 
   how a JSON file that describes wind resource measurement data should be composed.
 
-- [Documentation](https://iea-task-43.github.io/digital_wra_data_standard/docs/schema_doc.html): HTML documentation for the _WRA Data Model_ created directly from the JSON Schema.
+- [Documentation](https://iea-wind-digitalisation.github.io/wra-data-model/docs/schema_doc.html): HTML documentation for the _WRA Data Model_ created directly from the JSON Schema.
 
-- [Form App](https://iea-task-43.github.io/digital_wra_data_standard/): This app shows a form that is modeled after the 
+- [Form App](https://iea-wind-digitalisation.github.io/wra-data-model/): This app shows a form that is modeled after the 
   JSON Schema and can create JSON data out of your inputs that is in accordance with the _WRA Data Model_.
 
 - [Python Data Model Loading Example](./tools/load_demo_schema.ipynb): This notebook shows how to read an example file that 
-  uses the _WRA Data Model_ with Python. [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IEA-Task-43/digital_wra_data_standard/master?filepath=.%2Ftools%2Fload_demo_schema.ipynb)
+  uses the _WRA Data Model_ with Python. [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/iea-wind-digitalisation/wra-data-model/master?filepath=.%2Ftools%2Fload_demo_schema.ipynb)
 
 - [Pydantic Data Model](./tools/pydantic_model): A Python implementation of the _WRA Data Model_, generated from the JSON Schema. It validates and parses JSON data files against the _WRA Data Model_ and provides code completion and type checking in modern IDEs.
 
 ## Dissemination
-The Task 43 team is actively working to disseminate information and improve user experience. 
-The [Wiki](https://github.com/IEA-Task-43/digital_wra_data_standard/wiki) tab in this GitHub repository is the starting 
+The IEA Wind team is actively working to disseminate information and improve user experience. 
+The [Wiki](https://github.com/iea-wind-digitalisation/wra-data-model/wiki) tab in this GitHub repository is the starting 
 point to learn more via tutorials, recorded presentations, videos and more.
 
-- [Wiki](https://github.com/IEA-Task-43/digital_wra_data_standard/wiki)
+- [Wiki](https://github.com/iea-wind-digitalisation/wra-data-model/wiki)
 
 <br>
 
@@ -102,20 +102,20 @@ We welcome all contributions including issue reporting, new features and bug fix
 guidelines and other resources below:
 
 - [Contribution Guidelines](./contributing.md)
-- [Issue Log](https://github.com/IEA-Task-43/digital_wra_data_standard/issues) where you can ask for new features or inform us of any bugs.
-- [Kanban board](https://github.com/IEA-Task-43/digital_wra_data_standard/projects/1) showing what issues are been worked on, completed or yet to do.
-- [Meeting Notes](https://github.com/IEA-Task-43/digital_wra_data_standard/discussions/129#discussion-3748501) of our regular meetings.
+- [Issue Log](https://github.com/iea-wind-digitalisation/wra-data-model/issues) where you can ask for new features or inform us of any bugs.
+- [Kanban board](https://github.com/iea-wind-digitalisation/wra-data-model/projects/1) showing what issues are been worked on, completed or yet to do.
+- [Meeting Notes](https://github.com/iea-wind-digitalisation/wra-data-model/discussions/129#discussion-3748501) of our regular meetings.
 
 # Getting Help
 
 Please file a new issue in this repository with questions or concerns you might have. If you would like to chat directly with the contributors, please join our Slack channel at [ieawinddigitalization.slack.com](https://ieawinddigitalization.slack.com/).
 
-You can find out more about the IEA's Wind Task 43 working group at [ieawindtask43.org](https://www.ieawindtask43.org/work-package-4-digital-wra).
+You can find out more about the IEA Wind TCP working group behind this work at [Task 66 - Digitalisation](https://iea-wind.org/task66/), which continues the work started under Task 43.
 
 
 ## Pipeline Status
 | Pipeline | Status | Result |
 |:---------|:-------|:-------|
-| Documentation | ![Compile Documentation to HTML](https://github.com/IEA-Task-43/digital_wra_data_standard/workflows/Compile%20Documentation%20to%20HTML/badge.svg) | [Documentation](https://iea-task-43.github.io/digital_wra_data_standard/docs/schema_doc.html) |
-| Form App | ![Deploy Form App to GitHub Pages](https://github.com/IEA-Task-43/digital_wra_data_standard/workflows/Deploy%20Form%20App%20to%20GitHub%20Pages/badge.svg) | [Form App](https://iea-task-43.github.io/digital_wra_data_standard/) |
-| Pydantic Data Model | ![Python Model Build, Lint, and Test](https://github.com/IEA-Task-43/digital_wra_data_standard/workflows/Python%20Model%20Build%2C%20Lint%2C%20and%20Test/badge.svg) | [Pydantic Data Model](./tools/pydantic_model) |
+| Documentation | ![Compile Documentation to HTML](https://github.com/iea-wind-digitalisation/wra-data-model/workflows/Compile%20Documentation%20to%20HTML/badge.svg) | [Documentation](https://iea-wind-digitalisation.github.io/wra-data-model/docs/schema_doc.html) |
+| Form App | ![Deploy Form App to GitHub Pages](https://github.com/iea-wind-digitalisation/wra-data-model/workflows/Deploy%20Form%20App%20to%20GitHub%20Pages/badge.svg) | [Form App](https://iea-wind-digitalisation.github.io/wra-data-model/) |
+| Pydantic Data Model | ![Python Model Build, Lint, and Test](https://github.com/iea-wind-digitalisation/wra-data-model/workflows/Python%20Model%20Build%2C%20Lint%2C%20and%20Test/badge.svg) | [Pydantic Data Model](./tools/pydantic_model) |
