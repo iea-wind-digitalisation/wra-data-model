@@ -47,7 +47,7 @@ const App = () => {
     };
   }, []);
 
-  const title = (schema?.title as string) ?? 'IEA Wind Task 43 WRA Data Model';
+  const title = (schema?.title as string) ?? 'IEA Wind WRA Data Model';
 
   return (
     <>

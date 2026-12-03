@@ -1,6 +1,6 @@
-# IEA Wind Task 43 WRA Data Model — Form App
+# IEA Wind WRA Data Model — Form App
 
-A form for creating and validating a WRA Data Model JSON file, generated directly from `schema/iea43_wra_data_model.schema.json`. The published form is at https://iea-task-43.github.io/digital_wra_data_standard/.
+A form for creating and validating a WRA Data Model JSON file, generated directly from `schema/iea43_wra_data_model.schema.json`. The published form is at https://iea-wind-digitalisation.github.io/wra-data-model/.
 
 The form is built with [react-jsonschema-form](https://rjsf-team.github.io/react-jsonschema-form/), which renders the schema and validates against it with Ajv. No part of the form is hand-written per property, so a change to the schema is reflected without any change here.
 
@@ -13,7 +13,7 @@ npm install
 npm start
 ```
 
-The form is then served at http://localhost:5173/digital_wra_data_standard/.
+The form is then served at http://localhost:5173/.
 
 `npm install` and `npm start` are the whole procedure. In particular there is no manual step to prepare the schema: `npm start` and `npm run build` both run `scripts/copy_schema.mjs` beforehand, which copies `schema/iea43_wra_data_model.schema.json` from the repository root into `app/public/schema.json`. That copy is gitignored and is fetched by the app at runtime.
 
@@ -39,7 +39,7 @@ To refresh the copy without starting the app, run `npm run copy-schema`.
 | `src/uischema.json` | react-jsonschema-form `uiSchema`, controlling presentation rather than structure |
 | `src/App.css`, `src/index.css` | Styling for the default form templates |
 | `scripts/copy_schema.mjs` | Copies the schema into `public/` |
-| `vite.config.ts` | Build configuration, including the GitHub Pages base path |
+| `vite.config.ts` | Build configuration, including the relative base path |
 
 ## Deployment
 
