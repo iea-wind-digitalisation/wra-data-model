@@ -119,6 +119,24 @@ def test_nullable_enumerations_are_string_enumerations(enumeration: type[StrEnum
     assert None not in [member.value for member in enumeration]
 
 
+def test_every_enumeration_is_a_string_enumeration() -> None:
+    """No enumeration may be a plain Enum, whatever the schema spelling that caused it.
+
+    The nullable spelling above is one cause; an enum branch declaring no `type` is
+    another, as the generator then cannot tell the members are strings. Guarding the whole
+    module catches both, and any further spelling a schema change introduces.
+    """
+    plain = [
+        name
+        for name, attribute in vars(model_module).items()
+        if isinstance(attribute, type)
+        and issubclass(attribute, Enum)
+        and attribute.__module__ == model_module.__name__
+        and not issubclass(attribute, StrEnum)
+    ]
+    assert plain == []
+
+
 def test_no_enumeration_carries_a_synthetic_null_member() -> None:
     """The generator's `NoneType_None` fallback is redundant, as every such field is `... | None`."""
     carrying = [
