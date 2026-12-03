@@ -76,10 +76,11 @@ The generator flags are pinned in [generate_model.py](generate_model.py). `datam
 
 ### Post-generation patches
 
-Two constraints in the JSON Schema cannot be expressed by the generator, so `generate_model.py` applies them afterwards. Both are applied automatically; neither requires manual intervention.
+Three aspects of the JSON Schema cannot be carried across by the generator, so `generate_model.py` applies them afterwards. All are applied automatically; none requires manual intervention.
 
 1. **`uniqueItems` on arrays.** The generator drops these silently, which would let a document containing duplicate items validate successfully. Each affected array is wrapped in a `UniqueList` annotation that rejects duplicates. The script fails if it cannot find every array the schema marks as unique, so a generator upgrade cannot quietly weaken this.
 2. **`description` and `title` on a bare `$ref` carrying a default.** The generator omits both for that shape, which affects six fields including `height_reference_id` and `orientation_reference_id`. The text is read from the schema rather than duplicated here, so it cannot drift.
+3. **`StrEnum` on the nullable enumerations.** Nine properties permit null alongside a fixed set of strings, and the schema spells this by listing `null` inside the `enum` array. A string enumeration cannot hold a null, so the generator falls back to a plain `Enum` carrying a synthetic `NoneType_None = None` member. That member is redundant, because each affected field is already annotated `... | None`, and the fallback costs the enumeration its string behaviour: a plain `Enum` member does not compare equal to a string, sort, group in pandas, or serialise through `json.dumps`. The patch drops the member and rebases the enumeration on `StrEnum`. A null in a data file parses as `None` as before. The script fails if the number of enumerations it rebases does not match the number the schema declares.
 
 ### Notable generator settings
 

@@ -10,6 +10,12 @@ applied here as deterministic post-generation patches:
    generator omits both for that shape.
 3. `SCHEMA_VERSION`, taken from the schema's own `$version` key. The generator translates
    only `properties` and `definitions`, so schema-level metadata is not carried across.
+4. `StrEnum` on the nullable enumerations. Nine properties in the schema permit null
+   alongside a fixed set of strings and spell it by listing `null` inside the `enum` array.
+   The generator cannot put a null in a string enumeration, so it falls back to a plain
+   `Enum` carrying a synthetic `NoneType_None = None` member. The member is redundant,
+   because every such field is already annotated `... | None`, and the fallback costs
+   downstream code the string behaviour of `StrEnum`.
 
 Each patch asserts that it changed at least one site. If a generator upgrade moves or
 removes a site, generation fails loudly instead of silently producing a weaker model.
@@ -165,6 +171,57 @@ def patch_unique_lists(source: str, names: set[str]) -> str:
     return source
 
 
+def nullable_enum_properties(schema: dict) -> set[str]:
+    """Return the names of every definition whose enum array contains a null member."""
+    names: set[str] = set()
+
+    def walk(node: object, parent: str | None = None) -> None:
+        if isinstance(node, dict):
+            enum = node.get("enum")
+            if isinstance(enum, list) and None in enum and parent:
+                names.add(parent)
+            for key, value in node.items():
+                walk(value, key)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, parent)
+
+    walk(schema)
+    return names
+
+
+def patch_nullable_enums(source: str, expected: int) -> str:
+    """Rebase every nullable enumeration on StrEnum and drop its synthetic null member.
+
+    A property permitting null alongside a fixed set of strings is generated as a plain
+    `Enum` with a `NoneType_None = None` member, because a string enumeration cannot hold a
+    null. The member carries no information the field annotation does not already give, and
+    the plain `Enum` it forces does not compare equal to a string, sort, or serialise
+    through the standard library, so downstream code must reach for `.value`.
+    """
+    # The body is matched lazily and line by line, so the search stops at the first
+    # NoneType_None member and cannot run past the end of the class it belongs to.
+    pattern = re.compile(
+        r"^class (?P<name>\w+)\(Enum\):\n(?P<body>(?:(?!^class ).*\n)*?)^    NoneType_None = None\n",
+        re.MULTILINE,
+    )
+    source, count = pattern.subn(r"class \g<name>(StrEnum):\n\g<body>", source)
+
+    if count != expected:
+        raise SystemExit(
+            f"nullable enum patch rebased {count} enumeration(s) on StrEnum but the schema "
+            f"declares {expected}, so some nullable enumerations would stay a plain Enum"
+        )
+
+    # --set-default-enum-member emits a field default as an enum member, so a property
+    # defaulting to null would reference the member just removed.
+    if "NoneType_None" in source:
+        raise SystemExit("nullable enum patch left a reference to a removed NoneType_None member")
+
+    print(f"  nullable enums: rebased {count} enumeration(s) on StrEnum")
+    return source
+
+
 def patch_schema_version(source: str, version: str) -> str:
     """Record the schema version the model was generated from, as a module constant.
 
@@ -268,6 +325,7 @@ def main() -> int:
     source = OUTPUT.read_text(encoding="utf-8")
     print("Applying post-generation patches:")
     source = patch_unique_lists(source, unique_item_properties(schema))
+    source = patch_nullable_enums(source, len(nullable_enum_properties(schema)))
 
     schema_version = schema.get("$version")
     if not schema_version:

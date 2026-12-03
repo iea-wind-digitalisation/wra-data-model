@@ -35,7 +35,7 @@ def _validate_unique_list(value: list[T]) -> list[T]:
 UniqueList = Annotated[list[T], AfterValidator(_validate_unique_list)]
 
 
-class PlantType(Enum):
+class PlantType(StrEnum):
     """
     The type of renewable generation plant it is.
     """
@@ -43,7 +43,6 @@ class PlantType(Enum):
     onshore_wind = "onshore_wind"
     offshore_wind = "offshore_wind"
     solar = "solar"
-    NoneType_None = None
 
 
 class MeasurementStationTypeId(StrEnum):
@@ -64,7 +63,7 @@ class MeasurementStationTypeId(StrEnum):
     reanalysis = "reanalysis"
 
 
-class MastGeometryId(Enum):
+class MastGeometryId(StrEnum):
     """
     The type of mast geometry e.g. lattice with a triangular profile or pole. The IEC specifies two square lattice towers as having rounded edges for their members or sharp edges.
     """
@@ -73,17 +72,15 @@ class MastGeometryId(Enum):
     lattice_square_round_edges = "lattice_square_round_edges"
     lattice_square_sharp_edges = "lattice_square_sharp_edges"
     pole = "pole"
-    NoneType_None = None
 
 
-class DeviceVerticalOrientation(Enum):
+class DeviceVerticalOrientation(StrEnum):
     """
     The vertical orientation that the remote sensing device is installed. E.g. an ADCP mounted on the sea floor has an 'upwards' vertical orientation pointing towards the sea surface whereas an ADCP mounted underneath a buoy has a 'downward' vertical orientation pointing towards the sea floor.
     """
 
     upward = "upward"
     downward = "downward"
-    NoneType_None = None
 
 
 class LoggerOemId(StrEnum):
@@ -151,7 +148,7 @@ class Reanalysis(Enum):
     NORA3 = "NORA3"
 
 
-class DigitalProtocolType(Enum):
+class DigitalProtocolType(StrEnum):
     """
     The digital communication protocol used to connect the sensor to the logger.
     """
@@ -164,7 +161,6 @@ class DigitalProtocolType(Enum):
     SPI = "SPI"
     USB = "USB"
     other = "other"
-    NoneType_None = None
 
 
 class StatisticTypeId(StrEnum):
@@ -190,7 +186,7 @@ class StatisticTypeId(StrEnum):
     value = "value"
 
 
-class SensorTypeId(Enum):
+class SensorTypeId(StrEnum):
     """
     The measurement sensor type e.g. anemometer.
     """
@@ -235,7 +231,6 @@ class SensorTypeId(Enum):
     fluorometer = "fluorometer"
     calc = "calc"
     other = "other"
-    NoneType_None = None
 
 
 class CalibrationUncertaintyItem(BaseModel):
@@ -256,7 +251,7 @@ class CalibrationUncertaintyItem(BaseModel):
     """
 
 
-class MountingTypeId(Enum):
+class MountingTypeId(StrEnum):
     """
     The mounting type the sensor is mounted onto the mast e.g. an anemometer top mounted above the mast or a pair of anemometers mounted in the goal post configuration.
     """
@@ -264,7 +259,6 @@ class MountingTypeId(Enum):
     side = "side"
     goal_post = "goal_post"
     top = "top"
-    NoneType_None = None
 
 
 class StructureTypeId(StrEnum):
@@ -378,7 +372,7 @@ class MeasurementType(StrEnum):
     other = "other"
 
 
-class MeasurementUnits(Enum):
+class MeasurementUnits(StrEnum):
     m_s = "m/s"
     cm_s = "cm/s"
     mm_s = "mm/s"
@@ -453,10 +447,9 @@ class MeasurementUnits(Enum):
     m_2_s = "m^2_s"
     field_1 = "1"
     field__1 = "-"
-    NoneType_None = None
 
 
-class OrientationReference(Enum):
+class OrientationReference(StrEnum):
     """
     The orientation reference the item is measured against. E.g. magnetic north.
     """
@@ -464,10 +457,9 @@ class OrientationReference(Enum):
     magnetic_north = "magnetic_north"
     true_north = "true_north"
     grid_north = "grid_north"
-    NoneType_None = None
 
 
-class HeightReference(Enum):
+class HeightReference(StrEnum):
     """
     The height reference frame that is used to measure the item height. E.g. onshore this is 'ground level' i.e. the item is 0.5 m above ground level. Offshore is a bit different as it can be 20 m above 'mean sea level' or 20 m above 'lowest astronomical tide' for a fixed structure or 20 m above 'sea level' for a floating lidar.
     """
@@ -478,7 +470,6 @@ class HeightReference(Enum):
     lowest_astronomical_tide = "lowest_astronomical_tide"
     sea_floor = "sea_floor"
     other = "other"
-    NoneType_None = None
 
 
 class MastSectionGeometryItem(BaseModel):

@@ -1,11 +1,39 @@
 import copy
 import json
 import os
+from enum import Enum, StrEnum
 
 import pytest
 from pydantic import ValidationError
 
-from wra_data_model_pydantic.model import IeaWindResourceAssessmentDataModel
+from wra_data_model_pydantic import model as model_module
+from wra_data_model_pydantic.model import (
+    DeviceVerticalOrientation,
+    DigitalProtocolType,
+    HeightReference,
+    IeaWindResourceAssessmentDataModel,
+    MastGeometryId,
+    MeasurementUnits,
+    MountingTypeId,
+    OrientationReference,
+    PlantType,
+    SensorTypeId,
+)
+
+# The nine enumerations the schema spells as a string enum permitting null. Without the
+# post-generation patch in generate_model.py each is a plain Enum carrying a synthetic
+# NoneType_None member, which does not compare equal to a string or serialise as one.
+NULLABLE_ENUMS = [
+    DeviceVerticalOrientation,
+    DigitalProtocolType,
+    HeightReference,
+    MastGeometryId,
+    MeasurementUnits,
+    MountingTypeId,
+    OrientationReference,
+    PlantType,
+    SensorTypeId,
+]
 
 # The repository root, three levels up from this file (tools/pydantic_model/tests).
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
@@ -82,3 +110,46 @@ def test_valid_classification_is_accepted() -> None:
             return
 
     pytest.fail("no sensor found in the demo data to exercise the classification pattern")
+
+
+@pytest.mark.parametrize("enumeration", NULLABLE_ENUMS, ids=lambda enumeration: enumeration.__name__)
+def test_nullable_enumerations_are_string_enumerations(enumeration: type[StrEnum]) -> None:
+    """A nullable enumeration must still behave as a string, so downstream code needs no `.value`."""
+    assert issubclass(enumeration, StrEnum)
+    assert None not in [member.value for member in enumeration]
+
+
+def test_no_enumeration_carries_a_synthetic_null_member() -> None:
+    """The generator's `NoneType_None` fallback is redundant, as every such field is `... | None`."""
+    carrying = [
+        name
+        for name, attribute in vars(model_module).items()
+        if isinstance(attribute, type) and issubclass(attribute, Enum) and "NoneType_None" in attribute.__members__
+    ]
+    assert carrying == []
+
+
+def test_a_nullable_enumeration_member_compares_equal_to_its_string() -> None:
+    assert MountingTypeId.goal_post == "goal_post"
+    assert json.dumps({"mounting_type": MountingTypeId.goal_post}) == '{"mounting_type": "goal_post"}'
+
+
+def test_a_null_enumeration_value_parses_as_none() -> None:
+    """A null in a data file must reach Python as None, not as an enumeration member."""
+    data = load_demo_document()
+    mounting_arrangement = data["measurement_location"][0]["measurement_point"][0]["mounting_arrangement"][0]
+    mounting_arrangement["mounting_type_id"] = None
+
+    wra_data_model = IeaWindResourceAssessmentDataModel.model_validate(data)
+    mounting_arrangements = wra_data_model.measurement_location[0].measurement_point[0].mounting_arrangement
+    assert mounting_arrangements is not None
+    assert mounting_arrangements[0].mounting_type_id is None
+
+
+def test_a_nullable_enumeration_round_trips_through_the_model() -> None:
+    """Serialisation must still emit the plain string the schema declares."""
+    data = load_demo_document()
+    wra_data_model = IeaWindResourceAssessmentDataModel.model_validate(data)
+    dumped = wra_data_model.model_dump(mode="json")
+    mounting_arrangement = dumped["measurement_location"][0]["measurement_point"][0]["mounting_arrangement"][0]
+    assert mounting_arrangement["mounting_type_id"] == "goal_post"
