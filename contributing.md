@@ -131,17 +131,4 @@ A constraint that is silently weakened is the exception. Where a schema change a
 
 ## Creating a GitHub Release
 
-When creating a release, make sure the tag follows the format: `vX.X.X-YYYY.MM`. This format is used in URLs, so 
-it's important to maintain consistency across all releases.
-
-Attach the relevant JSON Schema file as a release asset. This ensures a fixed, versioned copy of the schema that 
-cannot be modified later. In code pipelines do not link to the file in the master (or main) branch, as that version 
-may continue to receive updates not yet included in an official release. It is recommended to link to this file
-added in the release.
-
-In the release description, include:
-- A brief paragraph summarising the main additions or changes in this release.
-- The full changelog content for the release (copied from the project changelog).
-- Include the changelog from the Digital Calibration Certificate or the Floating Lidar File Format if any changes were made since the last release.
-
-Finally, review all details to ensure accuracy, then publish the release.
+A release is made by the maintainers from the `master` branch. The steps, from preparing the `dev` branch through to publishing the release, are set out in the [release procedure](release_procedure.md).

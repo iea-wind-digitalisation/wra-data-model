@@ -1,5 +1,5 @@
 
-# digital_calibration_certificate (version 1.2.0-2025.06)
+# digital_calibration_certificate (version 1.2.1-2026.12)
 
 This subdirectory contains the schema, examples, documentation and tools for the digital_calibration_certificate developed in conjunction with the *WRA Data Model*.
 The digital_calibration_certificate itself is independent of the *WRA Data Model*, but was designed for compatibility. 
