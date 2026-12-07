@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from datetime import date as date_aliased
 from datetime import datetime
-from enum import Enum, StrEnum
+from enum import StrEnum
 from typing import Annotated, TypeVar
 from uuid import UUID
 
@@ -129,7 +129,7 @@ class LoggerOemId(StrEnum):
     Unknown = "Unknown"
 
 
-class Reanalysis(Enum):
+class Reanalysis(StrEnum):
     """
     The name of the reanalysis dataset that is the source or the result of this model. In WRA Data Model versions 1.4.0 and before this was an enum; it now accepts a free-text string for forward compatibility with newer datasets. It is strongly advised to use a value from the enum list, matching the dataset producer's official name, spelling and casing.
     """
