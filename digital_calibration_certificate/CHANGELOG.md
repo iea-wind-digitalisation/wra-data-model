@@ -12,7 +12,7 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
 
 Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
 
-## [1.2.1-202X.XX]
+## [1.2.1-2026.12]
 
 1. Update the `$id` to the renamed repository path and point it at `master` rather than the deleted `calibration_schema` branch. (Issue [#328](https://github.com/iea-wind-digitalisation/wra-data-model/issues/328))
 

@@ -6,7 +6,7 @@
 
 -- The SQL standard has tried to be used as much as possible.
 
--- These statements match version 1.3.0-2024.03
+-- These statements match version 1.5.0-2026.12
 
 
 -- ** load plugin that generates uuids **:

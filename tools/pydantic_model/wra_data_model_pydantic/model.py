@@ -15,7 +15,7 @@ from pydantic_core import PydanticCustomError
 # The version of the WRA Data Model JSON Schema this model was generated from, taken
 # from the schema's own "$version" key. It is updated when the schema version is
 # raised at release and the model regenerated.
-SCHEMA_VERSION = "1.4.0-2025.06"
+SCHEMA_VERSION = "1.5.0-2026.12"
 
 
 T = TypeVar("T")

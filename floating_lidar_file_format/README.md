@@ -1,5 +1,5 @@
 
-# Floating Lidar File Format (version 1.0.0-2025.06)
+# Floating Lidar File Format (version 1.1.0-2026.12)
 ## 1. Introduction
 This subdirectory of the IEA Wind [WRA Data Model](https://github.com/iea-wind-digitalisation/wra-data-model) contains 
 schema, documentation, tools, samples and guidance notes for the **floating lidar file format** developed in conjunction 
@@ -57,7 +57,7 @@ This JSON Schema can be found here:
 Below is an example header showing only the minimal metadata that is required:
 ```json
 {
-  "format_version": "1.0.0-2025.05",
+  "format_version": "1.1.0-2026.12",
   "station_serial_number": "123456",
   "name": "Site X - FLS 01",
   "latitude_ddeg": 53.5017,
