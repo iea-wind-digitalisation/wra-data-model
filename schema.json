@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$version": "1.4.0-2025.06",
-  "$id": "https://raw.githubusercontent.com/IEA-Task-43/digital_wra_data_standard/master/schema/iea43_wra_data_model.schema.json",
+  "$version": "1.5.0-2026.12",
+  "$id": "https://raw.githubusercontent.com/iea-wind-digitalisation/wra-data-model/master/schema/iea43_wra_data_model.schema.json",
   "definitions": {
     "date_from": {
       "type": "string",
@@ -116,6 +116,7 @@
         "diffuse_horizontal_irradiance",
         "global_tilted_irradiance",
         "global_normal_irradiance",
+        "reflected_irradiance",
         "albedo",
         "soiling_loss_index",
         "illuminance",
@@ -210,6 +211,7 @@
         "diffuse_horizontal_irradiance (the power or instantaneous rate of energy from light scattered by the atmosphere, excluding direct irradiance, received by a horizontal surface on Earth)",
         "global_tilted_irradiance (the total power or instantaneous rate of energy from the sun received by a surface on Earth with defined tilt and azimuth, fixed or sun-tracking)",
         "global_normal_irradiance (the total power or instantaneous rate of energy from the sun received by a surface on Earth perpendicular to the sun)",
+        "reflected_irradiance (the power or instantaneous rate of energy reflected from the earth's surface, received by a downward-facing surface, typically measured by a downfacing pyranometer as part of an albedometer)",
         "albedo (or reflected solar radiation from the earth's surface, is defined as the ratio between the reflected energy and the incident energy over a unit area)",
         "soiling_loss_index (an index of lost energy between clean and dirty PV modules, https://www.campbellsci.com/cr-pvs1 )",
         "illuminance (measure of visible light falling onto a per unit area, typically measured in lux)",
@@ -785,7 +787,7 @@
                         "null"
                       ],
                       "title": "Number of Repetitive Patterns on Face",
-                      "description": "The number of repetitive patterns on tower face as in the image. Note that for this case the pattern in red repeats itself 6 times. https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/images/number_of_repetitive_patterns_on_face.png.",
+                      "description": "The number of repetitive patterns on tower face as in the image. Note that for this case the pattern in red repeats itself 6 times. https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/images/number_of_repetitive_patterns_on_face.png.",
                       "examples": [
                         6
                       ]
@@ -1230,6 +1232,7 @@
                   "description": "The name of the reanalysis dataset that is the source or the result of this model. In WRA Data Model versions 1.4.0 and before this was an enum; it now accepts a free-text string for forward compatibility with newer datasets. It is strongly advised to use a value from the enum list, matching the dataset producer's official name, spelling and casing.",
                   "anyOf": [
                     {
+                      "type": "string",
                       "enum": [
                         "BARRA",
                         "CERRA",
