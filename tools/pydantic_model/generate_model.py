@@ -249,7 +249,7 @@ def sync_package_version(schema_version: str) -> None:
     """Align the package version in pyproject.toml with the schema version.
 
     The package and the schema describe the same thing, so they carry one version rather
-    than two. The schema version also encodes the release month, as in `1.4.0-2025.06`,
+    than two. The schema version also encodes the release month, as in `1.5.0-2026.12`,
     which is not a valid Python package version, so the package takes the `MAJOR.MINOR.PATCH`
     part and the full value is available to code as `SCHEMA_VERSION`.
     """

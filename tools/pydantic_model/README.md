@@ -23,12 +23,12 @@ A worked example is in the [load_demo_schema_to_model.ipynb](../load_demo_schema
 
 ## Schema version
 
-The package version matches the version of the JSON Schema it was generated from, so there is one version number rather than two. The schema version also encodes the release month, as in `1.4.0-2025.06`, which is not a valid Python package version, so the package carries the `MAJOR.MINOR.PATCH` part and the full value is available as a constant:
+The package version matches the version of the JSON Schema it was generated from, so there is one version number rather than two. The schema version also encodes the release month, as in `1.5.0-2026.12`, which is not a valid Python package version, so the package carries the `MAJOR.MINOR.PATCH` part and the full value is available as a constant:
 
 ```python
 from wra_data_model_pydantic.model import SCHEMA_VERSION
 
-SCHEMA_VERSION  # '1.4.0-2025.06'
+SCHEMA_VERSION  # '1.5.0-2026.12'
 ```
 
 When checking a data file against the model, compare the `MAJOR.MINOR.PATCH` part rather than the whole string. The trailing `YYYY.MM` records when a version was released and carries no compatibility meaning, so two files that differ only in that suffix are the same version of the standard.
