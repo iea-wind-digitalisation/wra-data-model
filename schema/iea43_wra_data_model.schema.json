@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$version": "1.4.0-2025.06",
-  "$id": "https://raw.githubusercontent.com/IEA-Task-43/digital_wra_data_standard/master/schema/iea43_wra_data_model.schema.json",
+  "$version": "1.5.0-2026.12",
+  "$id": "https://raw.githubusercontent.com/iea-wind-digitalisation/wra-data-model/master/schema/iea43_wra_data_model.schema.json",
   "definitions": {
     "date_from": {
       "type": "string",
@@ -107,6 +107,7 @@
         "power",
         "energy",
         "vertical_wind_speed",
+        "upflow_angle",
         "wind_speed_turbulence",
         "precipitation",
         "ice_detection",
@@ -115,6 +116,7 @@
         "diffuse_horizontal_irradiance",
         "global_tilted_irradiance",
         "global_normal_irradiance",
+        "reflected_irradiance",
         "albedo",
         "soiling_loss_index",
         "illuminance",
@@ -176,8 +178,10 @@
         "speed_of_sound_in_air",
         "speed_of_sound_in_water",
         "mass_concentration",
+        "leaf_surface_wetness",
         "timestamp",
         "obukhov_length",
+        "row_checksum",
         "other"
       ],
       "examples": [
@@ -198,6 +202,7 @@
         "power (the amount of energy transferred or converted per unit of time)",
         "energy (in physics, is the capacity for doing work. It may exist in potential, kinetic, thermal, electrical, chemical, nuclear, or other various forms.)",
         "vertical_wind_speed (the vertical component of wind speed)",
+        "upflow_angle (the angle between the wind velocity vector and the horizontal plane, positive when the vertical component of wind is directed upward; per IEC 61400-12-1 / IEC 61400-50-1-2022)",
         "wind_speed_turbulence (the turbulence of the wind speed)",
         "precipitation (water which falls to the ground from the atmosphere in forms of rain, snow, sleet, ice pellets, dew, frost, and hail)",
         "ice_detection (detection of ice build up on surfaces)",
@@ -206,6 +211,7 @@
         "diffuse_horizontal_irradiance (the power or instantaneous rate of energy from light scattered by the atmosphere, excluding direct irradiance, received by a horizontal surface on Earth)",
         "global_tilted_irradiance (the total power or instantaneous rate of energy from the sun received by a surface on Earth with defined tilt and azimuth, fixed or sun-tracking)",
         "global_normal_irradiance (the total power or instantaneous rate of energy from the sun received by a surface on Earth perpendicular to the sun)",
+        "reflected_irradiance (the power or instantaneous rate of energy reflected from the earth's surface, received by a downward-facing surface, typically measured by a downfacing pyranometer as part of an albedometer)",
         "albedo (or reflected solar radiation from the earth's surface, is defined as the ratio between the reflected energy and the incident energy over a unit area)",
         "soiling_loss_index (an index of lost energy between clean and dirty PV modules, https://www.campbellsci.com/cr-pvs1 )",
         "illuminance (measure of visible light falling onto a per unit area, typically measured in lux)",
@@ -265,8 +271,10 @@
         "speed_of_sound_in_air (the velocity at which acoustic waves move through the atmosphere.)",
         "speed_of_sound_in_water (the velocity at which acoustic waves move through water, such as sea water. In CF Conventions this is known as 'speed_of_sound_in_sea_water'.)",
         "mass_concentration (refers to the amount of mass of a substance (X) contained in a given volume of another substance (Y). It is expressed as mass per unit volume. In CF Conventions it typically appears in terms like mass_concentration_of_X_in_Y, where X is the material present in Y.)",
+        "leaf_surface_wetness (the presence and amount of moisture, such as dew, rain or fog, on the surface of a leaf or a leaf-like sensing element used as a proxy for vegetation wetness.)",
         "timestamp (the timestamp of when a measurement value was recorded)",
         "obukhov_length (a parameter with a dimension of length which, when used to scale the height above ground, gives a dimensionless stability parameter.)",
+        "row_checksum (a hash of all other fields in the row used for data integrity verification, e.g. computed using SHA-256)",
         "other"
       ]
     },
@@ -779,7 +787,7 @@
                         "null"
                       ],
                       "title": "Number of Repetitive Patterns on Face",
-                      "description": "The number of repetitive patterns on tower face as in the image. Note that for this case the pattern in red repeats itself 6 times. https://github.com/IEA-Task-43/digital_wra_data_standard/blob/master/images/number_of_repetitive_patterns_on_face.png.",
+                      "description": "The number of repetitive patterns on tower face as in the image. Note that for this case the pattern in red repeats itself 6 times. https://github.com/iea-wind-digitalisation/wra-data-model/blob/master/images/number_of_repetitive_patterns_on_face.png.",
                       "examples": [
                         6
                       ]
@@ -917,26 +925,54 @@
                 "logger_oem_id": {
                   "type": "string",
                   "title": "Logger OEM",
-                  "description": "This is the logger or remote sensing device manufacturer id as defined by the IEA Wind Resource Assessment Data Model Schema.",
-                  "enum": [
-                    "NRG Systems",
-                    "Ammonit",
-                    "Campbell Scientific",
-                    "Vaisala",
-                    "SecondWind",
-                    "Kintech",
-                    "Wilmers",
-                    "Unidata",
-                    "WindLogger",
-                    "Leosphere",
-                    "ZX Lidars",
-                    "AXYS Technologies",
-                    "AQSystem",
-                    "Pentaluum",
-                    "Nortek",
-                    "Teledyne RDI",
-                    "Aanderaa",
-                    "Other"
+                  "description": "The logger or remote sensing device manufacturer's name. In WRA Data Model versions 1.4.0 and before this was an enum; it now accepts a free-text string for forward compatibility. It is strongly advised to use a value from the suggestion list. If the manufacturer is not listed, use their official name, spelling and casing so it can be added to the list in a future release. For floating lidars where the data is sometimes packaged together onshore, this value could be the floating lidar device OEM.",
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Aanderaa",
+                        "Accurasea (GEOxyz / Aqua Vision)",
+                        "Akrocean",
+                        "Ammonit Measurement GmbH",
+                        "AQSystem",
+                        "AXYS Technologies",
+                        "Babcock International",
+                        "Blue Aspirations",
+                        "Campbell Scientific",
+                        "CLS Group",
+                        "Datawell",
+                        "EOLOS Floating Lidar Solutions",
+                        "Fraunhofer IWES",
+                        "Fugro",
+                        "Green Rebel",
+                        "Kintech Engineering",
+                        "Leosphere",
+                        "Nortek",
+                        "NRG Systems",
+                        "Pentaluum",
+                        "RBR",
+                        "RPS (Tetra Tech)",
+                        "Sea-Bird Scientific",
+                        "seaLIDAR",
+                        "SeaRoc Group",
+                        "Seatech",
+                        "SecondWind",
+                        "Sonardyne",
+                        "Star-Oddi",
+                        "Teledyne RDI",
+                        "Unidata",
+                        "Vaisala",
+                        "Valeport",
+                        "Venterra Group (Partrac)",
+                        "Wilmers",
+                        "WindLogger",
+                        "WISE Group",
+                        "ZX Lidars",
+                        "Unknown"
+                      ]
+                    },
+                    {
+                      "type": "string"
+                    }
                   ]
                 },
                 "logger_model_name": {
@@ -1188,17 +1224,36 @@
               "title": "Model Configuration",
               "properties": {
                 "reanalysis": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "title": "Reanalysis",
-                  "description": "The name of the reanalysis dataset that is the source or the result of this model.",
-                  "enum": [
-                    "CFSR",
-                    "ERA-Interim",
-                    "ERA5",
-                    "JRA-55",
-                    "MERRA-2",
-                    "NCAR",
-                    "Other"
+                  "description": "The name of the reanalysis dataset that is the source or the result of this model. In WRA Data Model versions 1.4.0 and before this was an enum; it now accepts a free-text string for forward compatibility with newer datasets. It is strongly advised to use a value from the enum list, matching the dataset producer's official name, spelling and casing.",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "BARRA",
+                        "CERRA",
+                        "CFSR",
+                        "EARS",
+                        "ERA-Interim",
+                        "ERA5",
+                        "ERA6",
+                        "JRA-3Q",
+                        "JRA-55",
+                        "MERRA-2",
+                        "NCAR",
+                        "NORA3"
+                      ]
+                    },
+                    {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
                   ]
                 },
                 "horizontal_grid_resolution_m": {
@@ -1347,6 +1402,61 @@
                         ],
                         "title": "Connection Channel",
                         "description": "The connection channel the sensor is wired into on the logger."
+                      },
+                      "digital_protocol_type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "title": "Digital Protocol Type",
+                        "description": "The digital communication protocol used to connect the sensor to the logger.",
+                        "enum": [
+                          "RS-485",
+                          "RS-232",
+                          "SDI-12",
+                          "Modbus_RTU",
+                          "I2C",
+                          "SPI",
+                          "USB",
+                          "other",
+                          null
+                        ]
+                      },
+                      "digital_com_port": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "title": "Digital COM Port",
+                        "description": "The serial communication port the sensor is connected to on the logger.",
+                        "examples": [
+                          "SERIAL1",
+                          "SERIAL2"
+                        ]
+                      },
+                      "digital_bus_channel": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "title": "Digital Bus Channel",
+                        "description": "The channel within the serial bus the sensor occupies.",
+                        "examples": [
+                          "A",
+                          "C"
+                        ]
+                      },
+                      "digital_baud_rate": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "title": "Digital Baud Rate",
+                        "description": "The baud rate of the serial communication between the sensor and the logger.",
+                        "examples": [
+                          9600,
+                          19200
+                        ]
                       },
                       "logger_stated_boom_orientation_deg": {
                         "type": [
@@ -1512,6 +1622,7 @@
                           "rain_gauge",
                           "ice_detection_sensor",
                           "fog_sensor",
+                          "leaf_wetness_sensor",
                           "gps",
                           "illuminance_sensor",
                           "compass",

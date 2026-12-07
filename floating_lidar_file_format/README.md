@@ -1,7 +1,7 @@
 
-# Floating Lidar File Format (version 1.0.0-2025.06)
+# Floating Lidar File Format (version 1.1.0-2026.12)
 ## 1. Introduction
-This subdirectory of the IEA Task 43 [WRA Data Model](https://github.com/IEA-Task-43/digital_wra_data_standard) contains 
+This subdirectory of the IEA Wind [WRA Data Model](https://github.com/iea-wind-digitalisation/wra-data-model) contains 
 schema, documentation, tools, samples and guidance notes for the **floating lidar file format** developed in conjunction 
 with the IEA Wind Task 43 WRA Data Model working group.
 
@@ -13,7 +13,7 @@ While the WRA Data Model is used as the foundation for this, it is not used dire
 
 In September 2024 a group of stakeholders held bi-weekly meetings with the objective of creating the floating lidar file 
 format that could standardise the data transferred from floating lidar OEMs to users of the data.
-These discussions are all captured in this GitHub discussion [#268](https://github.com/IEA-Task-43/digital_wra_data_standard/discussions/268).
+These discussions are all captured in this GitHub discussion [#268](https://github.com/iea-wind-digitalisation/wra-data-model/discussions/268).
 
 The companies involved were: BrightWind, RWE, Green Rebel, Eolos, Akrocean, Shell, Fugro, TGS, BP, RPS, Altosphere, RINA, 
 Axys, RES.
@@ -34,7 +34,7 @@ two new variables which are `format_version`, `station_serial_number` along with
 
 ## 3 File Header
 The header in the file is made up of JSON to describe some minimal metadata describing the station setup.
-The format of this JSON mostly follows the IEA Task 43 WRA Data Model with unnecessary sections removed.
+The format of this JSON mostly follows the IEA Wind WRA Data Model with unnecessary sections removed.
 
 There are two additional properties (`format_version` and `station_serial_number`) added to this that are not in the
 WRA Data Model. 
@@ -57,7 +57,7 @@ This JSON Schema can be found here:
 Below is an example header showing only the minimal metadata that is required:
 ```json
 {
-  "format_version": "1.0.0-2025.05",
+  "format_version": "1.1.0-2026.12",
   "station_serial_number": "123456",
   "name": "Site X - FLS 01",
   "latitude_ddeg": 53.5017,
@@ -90,7 +90,7 @@ to identify any configuration changes, a standardised column name format is outl
 
 `<measurement_type>__<statistic_type>__<height_m>__<sensor_type>__<serial_number>__<measurement_units>__<notes>`
 
-All of these variables follow the conditions described in the IEA Wind Task 43 [WRA Data Model JSON Schema](../schema/iea43_wra_data_model.schema.json).
+All of these variables follow the conditions described in the IEA Wind [WRA Data Model JSON Schema](../schema/iea43_wra_data_model.schema.json).
 Some details that are relevant in this floating lidar file format context are outlined in the table below.
 
 | Variable | Required | Nullable | Description | Values |
@@ -128,6 +128,7 @@ Column name examples:
 1. `wave_maximum_height__max__000__inertial_measurement_unit__xyz12__m`
 1. `wave_direction__avg__000__inertial_measurement_unit__xyz12__deg`
 1. `air_density__avg__002__calc__null__kg/m^3`
+1. `row_checksum__text__null__calc__null__null__sha256`
 
 
 It is not possible to capture all possible scenarios that might occur on a floating lidar device. Therefore, we have
